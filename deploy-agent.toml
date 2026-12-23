@@ -1,0 +1,14 @@
+schema-version = 1
+
+[application]
+name = "deploy-agent-example"
+
+[runtime]
+provider = "python-uv"
+version = "3.14"
+
+[process.web]
+command = ["uv", "run", "python", "main.py"]
+
+[process.web.health]
+path = "/"
