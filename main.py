@@ -1,3 +1,4 @@
+import logging
 import os
 
 import uvicorn
@@ -19,4 +20,11 @@ async def health(status_code=200):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "8000")))
+    port = int(os.getenv("PORT", "8000"))
+    logging.basicConfig(
+        filename="service.log",
+        format="%(asctime)s %(levelname)s %(message)s",
+        level=logging.INFO,
+    )
+    logging.getLogger(__name__).info("starting FastAPI service on port %d", port)
+    uvicorn.run(app, host="127.0.0.1", port=port)
