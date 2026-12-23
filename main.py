@@ -11,7 +11,7 @@ app = FastAPI(
     title="Deploy Agent Sample Application Example",
 )
 
-get_counter = 1
+get_counter = 0 # This is a global variable to keep track of the number of GET requests made to the root endpoint.
 
 
 @app.get("/")
