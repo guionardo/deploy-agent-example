@@ -10,5 +10,9 @@ version = "3.14"
 [process.web]
 command = ["uv", "run", "python", "main.py"]
 
+[process.web.environment]
+FASTAPI_OTEL_AUTO_CONFIGURE = "env:FASTAPI_OTEL_AUTO_CONFIGURE"
+OTEL_SERVICE_NAME = "env:OTEL_SERVICE_NAME"
+
 [process.web.health]
 path = "/health"
