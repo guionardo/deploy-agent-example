@@ -11,4 +11,4 @@ version = "3.14"
 command = ["uv", "run", "python", "main.py"]
 
 [process.web.health]
-path = "/"
+path = "/health"
