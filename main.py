@@ -2,21 +2,41 @@ import logging
 import os
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from opentelemetry import trace
+
+tracer = trace.get_tracer(__name__)
 
 app = FastAPI(
     title="Deploy Agent Sample Application Example",
 )
 
+get_counter = 1
+
 
 @app.get("/")
 async def root():
-    return {"message": "Hello World"}
+    global get_counter
+    get_counter += 1
+    with tracer.start_as_current_span("counter.increment") as span:
+        span.set_attribute("counter.value", get_counter)
+
+        # Nested child span for a specific sub-operation
+        with tracer.start_as_current_span("Some.nested.operation") as child_span:
+            # Inventory check logic...
+            child_span.add_event("inventory.verified")
+
+        return {"message": "Hello World"}
 
 
 @app.get("/health")
 async def health(status_code=200):
     return
+
+
+@app.get("/error")
+async def error():
+    raise HTTPException(status_code=500, detail="Internal Server Error")
 
 
 if __name__ == "__main__":
